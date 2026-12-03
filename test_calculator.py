@@ -1,7 +1,6 @@
 import unittest
 
-from calculator import add, subtract, divide
-
+from calculator import add, subtract, divide, multiply
 
 class TestCalculator(unittest.TestCase):
     def test_add_positive_numbers(self):
@@ -20,6 +19,11 @@ class TestCalculator(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Cannot divide by zero"):
             divide(8, 0)
 
+    def test_multiply_positive_numbers(self):
+        self.assertEqual(multiply(3, 4), 12)
+
+    def test_multiply_by_zero(self):
+        self.assertEqual(multiply(7, 0), 0)
 
 if __name__ == "__main__":
     unittest.main()
